@@ -30,12 +30,4 @@ function send(formId,fields,prefix,statusId){$(formId).addEventListener('submit'
 send('hotelForm',[['Owner','hotelOwner'],['Hotel','hotelName'],['City / State','hotelCity'],['Phone','hotelPhone']],'HDH Hotel Partner Enquiry','hotelStatus');send('cabForm',[['Owner','cabOwner'],['Vehicle','cabType'],['City / State','cabCity'],['Phone','cabPhone']],'HDH Cab Partner Enquiry','cabStatus');send('tripForm',[['Name','tripName'],['Destination','tripPlace'],['Travellers','tripPeople']],'HDH Customer Trip Enquiry','tripStatus');render();
 </script><script>
 const SUPABASE_URL='https://ctvfljgjvmewoigarmzv.supabase.co';
-const SUPABASE_KEY='sb_publishable_hjyeNhiMYHcbF0fOsixh3g_yUJaXuUP';
-[['hotelForm','Hotel Partner'],['cabForm','Cab Partner'],['tripForm','Customer Trip']].forEach(([formId,type])=>{
-document.getElementById(formId).addEventListener('submit',()=>{
-const form=document.getElementById(formId);
-const details=[...form.querySelectorAll('input,select')].map(el=>el.id+': '+el.value.trim()).join('\n');
-fetch(SUPABASE_URL+'/rest/v1/enquiries',{method:'POST',keepalive:true,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({form_type:type,details:details})}).catch(()=>{});
-});
-});
-</script></body></html>
+
