@@ -15,4 +15,13 @@ function render(){const q=$('search').value.trim().toLocaleLowerCase();const fil
 $('search').addEventListener('input',render);$('language').addEventListener('change',e=>{language=e.target.value;document.documentElement.lang=language;document.querySelectorAll('[data-hi][data-en]').forEach(el=>el.textContent=el.dataset[language]);$('search').placeholder=language==='hi'?'जैसे: वाराणसी, गोवा, राजस्थान':'e.g. Varanasi, Goa, Rajasthan';render()});$('year').textContent=new Date().getFullYear();
 function send(formId,fields,prefix,statusId){$(formId).addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const msg=prefix+'\n'+fields.map(([label,id])=>label+': '+$(id).value.trim()).join('\n');const url='https://wa.me/918470024034?text='+encodeURIComponent(msg);const status=$(statusId);status.replaceChildren();status.append(document.createTextNode(language==='hi'?'WhatsApp खोलें और Send दबाकर अनुरोध भेजें। ':'Open WhatsApp and press Send to submit. '));const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=language==='hi'?'WhatsApp खोलें':'Open WhatsApp';status.append(link);window.open(url,'_blank','noopener,noreferrer')})}
 send('hotelForm',[['Owner','hotelOwner'],['Hotel','hotelName'],['City / State','hotelCity'],['Phone','hotelPhone']],'HDH Hotel Partner Enquiry','hotelStatus');send('cabForm',[['Owner','cabOwner'],['Vehicle','cabType'],['City / State','cabCity'],['Phone','cabPhone']],'HDH Cab Partner Enquiry','cabStatus');send('tripForm',[['Name','tripName'],['Destination','tripPlace'],['Travellers','tripPeople']],'HDH Customer Trip Enquiry','tripStatus');render();
+<section id="booking">
+  <h2>Booking Enquiry</h2>
+  <form id="bookingForm">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="tel" name="phone" placeholder="Mobile Number" required>
+    <input type="text" name="destination" placeholder="Destination" required>
+    <button type="submit">Send Enquiry</button>
+  </form>
+</section>
 </script></body></html>
