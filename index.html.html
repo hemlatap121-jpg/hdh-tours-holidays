@@ -24,4 +24,14 @@ send('hotelForm',[['Owner','hotelOwner'],['Hotel','hotelName'],['City / State','
     <button type="submit">Send Enquiry</button>
   </form>
 </section>
+<label for="customerPhone">Mobile Number (10 digits)</label>
+<input
+  type="tel"
+  id="customerPhone"
+  name="phone"
+  placeholder="Enter your mobile number"
+  pattern="[0-9]{10}"
+  maxlength="10"
+  required
+>
 </script></body></html>
